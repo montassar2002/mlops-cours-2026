@@ -13,17 +13,11 @@ Mode d'emploi (à garder en tête du fichier) :
   quand vous aurez écrit la vôtre.
 -->
 
-**Binôme :** [À compléter : @pseudo-github-1 (Prénom Nom), @pseudo-github-2 (Prénom Nom)]
-**Repo :** [À compléter : https://github.com/VOTRE_USER/mlops-cours-2026]
-**Dataset :** [À compléter : german-credit (fil rouge) ou nom du dataset validé + lien de l'issue]
+**Binôme :** @azizlejmi12 (Aziz Lejmi), @montassar2002 (Montassar Gharbi)
+**Repo :** https://github.com/montassar2002/mlops-cours-2026
+**Dataset :** german-credit (fil rouge)
 **Extensions :** [À compléter à la S8 : @pseudo-1 → ext/<nom> · @pseudo-2 → ext/<nom>]
 
-## S0 — AAAA-MM-JJ — Exemple d'entrée (à supprimer)
-
-- **Pilote / copilote :** @alice / @bob
-- **Fait :** Lab 1 étapes 1 à 5 ; `dvc push` OK ; premier run MLflow dans l'expérience `scoring` (#3).
-- **Bloqué / appris :** `dvc push` refusé (identifiants absents de `.dvc/config.local`, corrigé).
-- **Prochaine étape :** Bob pilote le Lab 1 étapes 6-8 ; ouvrir l'ADR 0001 (métrique de promotion).
 
 <!-- Vos entrées commencent ici. Modèle :
 
@@ -35,3 +29,24 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Prochaine étape :**
 
 -->
+
+## S1 — 2026-10-29 — Lab 0 : setup (poste Windows/WSL2)
+
+- **Pilote / copilote :** @montassar2002 / @azizlejmi12 (je rejoue sur mon propre cluster)
+- **Fait :** WSL2 + Docker Desktop, cluster kind, SeaweedFS, MLflow, smoke tests MLflow et DVC ; `make check-m0` 19/19.
+- **Bloqué / appris :** horloge WSL2 décalée (`x509: certificate has expired`), `make pf` s'arrête chez moi (tunnels lancés à la main), scripts `.sh` sans droit d'exécution.
+- **Prochaine étape :** Lab 1, remettre mon cluster à niveau (`dvc repro`, `grid_search`, `promote`).
+
+## S2 — 2026-10-30 — Lab 1 : remise à niveau de mon cluster
+
+- **Pilote / copilote :** @montassar2002 / @azizlejmi12 (je rejoue)
+- **Fait :** `dvc repro` + `dvc push`, `grid_search` (22 runs), `promote` (@champion), Feast ; `make check-m1` 18/18.
+- **Bloqué / appris :** le chargement du `@champion` bloquait, MLflow renvoie des URL présignées `http://s3.storage:8333` inconnues depuis WSL (correctif : `127.0.0.1 s3.storage` dans `/etc/hosts`). `dvc.lock` laissé modifié, non commité (consigne du lab).
+- **Prochaine étape :** Lab 2, Kubeflow Pipelines.
+
+## S3 — 2026-11-01 — Lab 2 : Kubeflow Pipelines
+
+- **Pilote / copilote :** @montassar2002 / @azizlejmi12 (je rejoue)
+- **Fait :** KFP 2.17.2 installé, image `scoring-pipeline:1.0.0` poussée dans le registry local, pipeline exécuté sur mon cluster ; `make check-m2` 14/18.
+- **Bloqué / appris :** téléchargements d'images très lents et `kind load docker-image` en échec, contournés avec `docker save --platform linux/amd64` + `kind load image-archive` ; mémoire WSL portée à 10 Go.
+- **Prochaine étape :** test du cache, Airflow (étape 7), rapport (étape 9).
