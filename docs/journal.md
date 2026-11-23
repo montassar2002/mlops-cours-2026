@@ -50,3 +50,10 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Fait :** KFP 2.17.2 installé, image `scoring-pipeline:1.0.0` poussée dans le registry local, pipeline exécuté sur mon cluster ; `make check-m2` 14/18.
 - **Bloqué / appris :** téléchargements d'images très lents et `kind load docker-image` en échec, contournés avec `docker save --platform linux/amd64` + `kind load image-archive` ; mémoire WSL portée à 10 Go.
 - **Prochaine étape :** test du cache, Airflow (étape 7), rapport (étape 9).
+
+## S4 — 2026-11-23 — Lab 3 : gate de validation (étapes 1 à 4)
+
+- **Pilote / copilote :** @azizlejmi12 / @montassar2002
+- **Fait :** contrat Great Expectations généré depuis dataset.yaml (67 expectations, dossier gx/), image scoring-pipeline 1.1.0, gate avec 1 Gi de mémoire ; pipeline de test sur données corrompues : validate-data en échec et prepare-features jamais lancé (vérifié sur mon cluster Kubeflow). PR #7 fusionnée. Relu les PR #6 (tests, validate_model) et #8 (drift).
+- **Bloqué / appris :** SonarCloud fait échouer le Quality Gate de la PR #8 (cote de sécurité C, parcours de chemin signalé à la ligne 162 de detect_drift.py) : signalé à mon binôme, correction ou justification à suivre. Sur un échec, Kubeflow ne publie pas le rapport HTML du gate, le diagnostic se lit dans les logs du poste.
+- **Prochaine étape :** relire la correction de la PR #8, puis les composants KFP detect_drift et validate_model (binôme) ; faire le run normal du pipeline sur mon cluster.
