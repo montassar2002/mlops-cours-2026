@@ -15,6 +15,7 @@ Sorties : reports/drift.json, reports/drift.md (tableau) et reports/drift.html (
 
 import argparse
 import json
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -127,6 +128,19 @@ def markdown(rows: list, summary: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def safe_csv(path: str) -> Path:
+    """Valide un chemin reçu en argument : .csv, dans le projet ou /tmp, fichier existant."""
+    p = Path(path).resolve()
+    allowed = (Path.cwd().resolve(), Path(tempfile.gettempdir()).resolve())
+    if p.suffix.lower() != ".csv":
+        raise SystemExit(f"{path} : extension .csv attendue")
+    if not any(p.is_relative_to(a) for a in allowed):
+        raise SystemExit(f"{path} : chemin hors du projet ou du dossier temporaire")
+    if not p.is_file():
+        raise SystemExit(f"{path} : fichier introuvable")
+    return p
+
+
 def main() -> int:
     defaults = yaml.safe_load(Path("params.yaml").read_text(encoding="utf-8"))["drift"]
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -139,7 +153,7 @@ def main() -> int:
     args = parser.parse_args()
 
     cfg = load_config()
-    ref, cur = pd.read_csv(args.reference), pd.read_csv(args.current)
+    ref, cur = pd.read_csv(safe_csv(args.reference)), pd.read_csv(safe_csv(args.current))
     rows = detect(cfg, ref, cur, args.ks_alpha, args.psi_threshold)
     drifted = [r["column"] for r in rows if r["drift"]]
     share = len(drifted) / len(rows)
