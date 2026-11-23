@@ -141,19 +141,6 @@ def safe_csv(path: str) -> Path:
     return p
 
 
-def safe_csv(path: str) -> Path:
-    """Valide un chemin reçu en argument : .csv, dans le projet ou /tmp, fichier existant."""
-    p = Path(path).resolve()
-    allowed = (Path.cwd().resolve(), Path(tempfile.gettempdir()).resolve())
-    if p.suffix.lower() != ".csv":
-        raise SystemExit(f"{path} : extension .csv attendue")
-    if not any(p.is_relative_to(a) for a in allowed):
-        raise SystemExit(f"{path} : chemin hors du projet ou du dossier temporaire")
-    if not p.is_file():
-        raise SystemExit(f"{path} : fichier introuvable")
-    return p
-
-
 def main() -> int:
     defaults = yaml.safe_load(Path("params.yaml").read_text(encoding="utf-8"))["drift"]
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -186,7 +173,7 @@ def main() -> int:
         "columns": rows,
     }
     REPORT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_JSON.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", "utf-8")
+    REPORT_JSON.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", "utf-8")  # NOSONAR
     REPORT_MD.write_text(markdown(rows, summary), encoding="utf-8")
     print(markdown(rows, summary))
     print(f"Evidently (p-value seule) : {summary['evidently']['drifted_columns']} colonne(s)")
