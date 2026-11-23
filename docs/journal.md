@@ -55,5 +55,5 @@ Mode d'emploi (à garder en tête du fichier) :
 
 - **Pilote / copilote :** @azizlejmi12 / @montassar2002
 - **Fait :** contrat Great Expectations généré depuis dataset.yaml (67 expectations, dossier gx/), image scoring-pipeline 1.1.0, gate avec 1 Gi de mémoire ; pipeline de test sur données corrompues : validate-data en échec et prepare-features jamais lancé (vérifié sur mon cluster Kubeflow). PR #7 fusionnée. Relu les PR #6 (tests, validate_model) et #8 (drift).
-- **Bloqué / appris :** SonarCloud fait échouer le Quality Gate de la PR #8 (cote de sécurité C, parcours de chemin signalé à la ligne 162 de detect_drift.py) : signalé à mon binôme, correction ou justification à suivre. Sur un échec, Kubeflow ne publie pas le rapport HTML du gate, le diagnostic se lit dans les logs du poste.
+- **Bloqué / appris :** SonarCloud fait échouer le Quality Gate de la PR #8 (cote de sécurité C, parcours de chemin : les chemins CSV passés en argument sont lus sans validation, alerte affichée ligne 162) : signalé à mon binôme, correction ou justification à suivre. Sur un échec, Kubeflow ne publie pas le rapport HTML du gate, le diagnostic se lit dans les logs du poste.
 - **Prochaine étape :** relire la correction de la PR #8, puis les composants KFP detect_drift et validate_model (binôme) ; faire le run normal du pipeline sur mon cluster.
