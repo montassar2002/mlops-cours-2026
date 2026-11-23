@@ -141,6 +141,19 @@ def safe_csv(path: str) -> Path:
     return p
 
 
+def safe_csv(path: str) -> Path:
+    """Valide un chemin reçu en argument : .csv, dans le projet ou /tmp, fichier existant."""
+    p = Path(path).resolve()
+    allowed = (Path.cwd().resolve(), Path(tempfile.gettempdir()).resolve())
+    if p.suffix.lower() != ".csv":
+        raise SystemExit(f"{path} : extension .csv attendue")
+    if not any(p.is_relative_to(a) for a in allowed):
+        raise SystemExit(f"{path} : chemin hors du projet ou du dossier temporaire")
+    if not p.is_file():
+        raise SystemExit(f"{path} : fichier introuvable")
+    return p
+
+
 def main() -> int:
     defaults = yaml.safe_load(Path("params.yaml").read_text(encoding="utf-8"))["drift"]
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
