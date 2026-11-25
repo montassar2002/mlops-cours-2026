@@ -38,9 +38,9 @@ def drift_pipeline(
     drift_share: float = DRIFT["drift_share"],
     fail_on_drift: bool = False,  # True : le drift fait échouer le run (gate)
 ):
-    ingest_task = ingest_data()
-    prep_task = prepare_features(raw_data=ingest_task.outputs["raw_data"])
-    drifted_task = simulate_drift(data=prep_task.outputs["test_data"])
+    ingest_task = ingest_data()  # NOSONAR : appel de composant KFP
+    prep_task = prepare_features(raw_data=ingest_task.outputs["raw_data"])  # NOSONAR
+    drifted_task = simulate_drift(data=prep_task.outputs["test_data"])  # NOSONAR
     drift_task = detect_drift(
         reference_data=prep_task.outputs["train_data"],
         current_data=drifted_task.outputs["drifted"],

@@ -104,11 +104,11 @@ def scoring_pipeline(
     eval_task.set_memory_limit("1Gi")
 
     # Gate 3 : le modèle lui-même (Evidently + tests comportementaux)
-    model_task = validate_model(
+    model_task = validate_model(  # NOSONAR : appel de composant KFP
         model=train_task.outputs["model"],
         train_data=prep_task.outputs["train_data"],
         test_data=prep_task.outputs["test_data"],
-    )
+    )  # NOSONAR
     model_task.set_memory_limit("1Gi")
 
     register_task = register_model(run_id=train_task.outputs["Output"], mlflow_uri=mlflow_uri)
