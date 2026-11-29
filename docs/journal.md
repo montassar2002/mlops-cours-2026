@@ -57,3 +57,10 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Fait :** contrat Great Expectations généré depuis dataset.yaml (67 expectations, dossier gx/), image scoring-pipeline 1.1.0, gate avec 1 Gi de mémoire ; pipeline de test sur données corrompues : validate-data en échec et prepare-features jamais lancé (vérifié sur mon cluster Kubeflow). PR #7 fusionnée. Relu les PR #6 (tests, validate_model) et #8 (drift).
 - **Bloqué / appris :** SonarCloud fait échouer le Quality Gate de la PR #8 (cote de sécurité C, parcours de chemin : les chemins CSV passés en argument sont lus sans validation, alerte affichée ligne 162) : signalé à mon binôme, correction ou justification à suivre. Sur un échec, Kubeflow ne publie pas le rapport HTML du gate, le diagnostic se lit dans les logs du poste.
 - **Prochaine étape :** relire la correction de la PR #8, puis les composants KFP detect_drift et validate_model (binôme) ; faire le run normal du pipeline sur mon cluster.
+
+## S5 — 2026-11-28 — Lab 3 : remise à niveau de mon cluster (20/20)
+
+- **Pilote / copilote :** @montassar2002 / @azizlejmi12 (je rejoue sur mon cluster)
+- **Fait :** relu et approuvé les PR #6, #8 (drift) et #10 (pipeline final à 3 gates) de mon binôme ; image scoring-pipeline 1.2.0 construite (make pipeline-image), trois runs Kubeflow (scoring-pipeline SUCCEEDED, scoring-bad-data-test FAILED comme voulu, scoring-drift-demo SUCCEEDED) ; make check-m3 : 20/20.
+- **Bloqué / appris :** mon premier lancement des runs s'est arrêté (Ctrl+Z a suspendu le script) et le premier pod est resté en ContainerStatusUnknown : l'image 1.2.0 n'était pas encore dans mon registry local. Relancé en arrière-plan après make pipeline-image. Ma relecture de la PR #8 a fait corriger une alerte SonarCloud (chemins CSV lus sans validation).
+- **Prochaine étape :** relire la PR #11 (Lab 4, packaging) puis remettre mon cluster à niveau (images naive, optimized, bentoml).
