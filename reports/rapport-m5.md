@@ -1,6 +1,6 @@
 # Rapport — Lab 5 : serving avec KServe
 
-Binôme : Aziz (partenaire à ajouter) · Dataset : `german-credit` · Modèle : `scoring-model` v10 ·
+Binôme : Aziz et Gharbi montassar · Dataset : `german-credit` · Modèle : `scoring-model` v10 ·
 Seuil de décision servi : 0.3182
 
 ## 1. Résumé
