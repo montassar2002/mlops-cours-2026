@@ -64,3 +64,10 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Fait :** relu et approuvé les PR #6, #8 (drift) et #10 (pipeline final à 3 gates) de mon binôme ; image scoring-pipeline 1.2.0 construite (make pipeline-image), trois runs Kubeflow (scoring-pipeline SUCCEEDED, scoring-bad-data-test FAILED comme voulu, scoring-drift-demo SUCCEEDED) ; make check-m3 : 20/20.
 - **Bloqué / appris :** mon premier lancement des runs s'est arrêté (Ctrl+Z a suspendu le script) et le premier pod est resté en ContainerStatusUnknown : l'image 1.2.0 n'était pas encore dans mon registry local. Relancé en arrière-plan après make pipeline-image. Ma relecture de la PR #8 a fait corriger une alerte SonarCloud (chemins CSV lus sans validation).
 - **Prochaine étape :** relire la PR #11 (Lab 4, packaging) puis remettre mon cluster à niveau (images naive, optimized, bentoml).
+
+## S8 — 2026-12-16 — Lab 5 : serving avec KServe
+
+- **Pilote / copilote :** @azizlejmi12 / @montassar2002 (il rejoue sur son cluster)
+- **Fait :** InferenceService `scoring-model` (Knative + Kourier), autoscaling jusqu'à 5 pods avec scale-to-zero, tests Locust à 100/500/1000 utilisateurs (431, 793 et 668 req/s ; P99 de 110, 680 et 2300 ms ; 0 à 0,01 % d'erreurs), canary 90/10 de l'image 2.0.0 (175/25 sur 200 requêtes) puis promotion à 100 % ; `make check-m5` 14/14. PR #13 relue et approuvée par mon binôme, qui a rejoué le lab (14/14).
+- **Bloqué / appris :** `make kserve` s'arrêtait sur le webhook des configs LLM (contrôleurs LLM mis à 0, metrics-server installé à la main) ; Locust `--processes` avec `--csv` plante, test à 500 utilisateurs refait sans `--processes` ; le CPU des pods ne dépasse pas 3,3 cœurs sur 5, donc la saturation vers 800 req/s vient sans doute de Locust et du PC (hypothèse non vérifiée). PR #13 fusionnée sans avoir ouvert l'onglet Checks : le Quality Gate SonarCloud est rouge sur `main` (fiabilité D et sécurité D sur le nouveau code) et je n'ai pas accès au projet Sonar.
+- **Prochaine étape :** lire les problèmes Sonar avec mon binôme et corriger ou justifier (PR `fix`), ADR sur le canary, puis Lab 6.

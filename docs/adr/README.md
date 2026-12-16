@@ -35,5 +35,5 @@ pour le socle (une seule suffit, mais choisissez une vraie décision) :
 |---|---|---|---|---|
 | [0000](0000-modele.md) | Modèle d'ADR (non compté) | — | — | — |
 | [0001](0001-image-projet-pour-les-composants-kfp.md) | Exécuter les composants KFP dans une image projet | proposé | socle (Lab 2) | @azizlejmi12 |
-| 0002 | [À compléter] | | | |
+| [0002](0002-deploiement-canary-90-10.md) | Déployer en canary 90/10, promu à la main | proposé | socle (Lab 5) | @azizlejmi12 |
 | 0003 | [À compléter] | | | |
