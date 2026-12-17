@@ -173,7 +173,8 @@ def main() -> int:
         "columns": rows,
     }
     REPORT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_JSON.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", "utf-8")  # NOSONAR
+    payload = json.dumps(summary, indent=2, ensure_ascii=False) + "\n"
+    REPORT_JSON.write_text(payload, "utf-8")  # NOSONAR
     REPORT_MD.write_text(markdown(rows, summary), encoding="utf-8")
     print(markdown(rows, summary))
     print(f"Evidently (p-value seule) : {summary['evidently']['drifted_columns']} colonne(s)")
