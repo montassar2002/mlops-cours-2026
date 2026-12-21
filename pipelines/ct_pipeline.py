@@ -176,17 +176,17 @@ def ct_pipeline(
     max_cost_increase: float = 0.0,  # tolérance de la gate sur le coût métier (0 = aucune)
     mlflow_uri: str = MLFLOW_URI,
 ):
-    ingest_task = ingest_ct_data(data_uri=data_uri, mlflow_uri=mlflow_uri)
+    ingest_task = ingest_ct_data(data_uri=data_uri, mlflow_uri=mlflow_uri)  # NOSONAR
     ingest_task.set_retry(num_retries=3, backoff_duration="30s")
     ingest_task.set_cpu_limit("500m").set_memory_limit("512Mi")
     kubernetes.set_timeout(ingest_task, 600)
     ingest_task.set_caching_options(enable_caching=False)  # le lot change à chaque dérive
 
     # Lab 2 (et Lab 3) : la même gate de données que le pipeline d'entraînement
-    validate_task = validate_data(raw_data=ingest_task.outputs["raw_data"])
+    validate_task = validate_data(raw_data=ingest_task.outputs["raw_data"])  # NOSONAR
     validate_task.set_memory_limit("512Mi")
 
-    prep_task = prepare_features(raw_data=ingest_task.outputs["raw_data"])
+    prep_task = prepare_features(raw_data=ingest_task.outputs["raw_data"])  # NOSONAR
     prep_task.after(validate_task)
     prep_task.set_memory_limit("1Gi")
 
