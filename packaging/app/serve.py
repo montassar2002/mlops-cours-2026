@@ -5,6 +5,8 @@ ici, changer de dataset ne demande aucune modification de ce fichier.
 
 Lancement local (depuis la racine du repo) :
     uv run python -m uvicorn app.serve:app --app-dir packaging --port 8000
+
+Déployé par GitOps (Lab 6).
 """
 
 import json
