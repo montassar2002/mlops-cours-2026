@@ -79,3 +79,8 @@ Après le test, la prod a été remise à 2.1.14 à 100 % (modèle v12). Rapport
 - Dashboards par équipe (exploitation, data science, métier) et suivi des groupes protégés (age, foreign_worker).
 - Logs de prédiction : données personnelles, donc rétention courte (72 h), accès limité et anonymisation à prévoir.
 - Automatiser l'analyse du canary dans la CI (le code retour 1 s'y prête déjà).
+
+## Note sur la vérification automatique
+
+`make check-m7` donne 14/15. Le contrôle « Dashboard scoring-overview chargé par Grafana » exécute `test -f /tmp/dashboards/scoring-overview.json` dans le pod Grafana. L'image Grafana 13.2.3 ne contient ni `test` ni `ls` (`executable file not found in $PATH`), donc ce contrôle échoue alors que le dashboard est bien chargé : la ConfigMap `scoring-dashboards` (label `grafana_dashboard=1`) existe et le dashboard s'affiche dans Grafana (voir les captures de la section 2).
+Le contrôle « Fichiers du lab » cherchait `monitoring/values-monitoring.yaml` alors que le fichier est dans `infra/monitoring/` : j'ai ajouté un lien symbolique.
